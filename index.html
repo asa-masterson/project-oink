@@ -388,7 +388,7 @@
 <script>
 (function () {
   // ── Config ───────────────────────────────────────────────
-  var GA_ID = 'G-XXXXXXXXXX'; // TODO: pigsare.pink GA4 measurement ID
+  var GA_ID = 'G-BM5CX3VRNW'; // pigsare.pink GA4 property
   var KEY = 'pp_cookie_consent';
   var VERSION = 1;
   var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
@@ -406,7 +406,7 @@
   }
 
   function loadGa() {
-    if (gaLoaded || !/^G-[A-Z0-9]+$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+    if (gaLoaded || !/^G-[A-Z0-9]+$/.test(GA_ID)) return;
     gaLoaded = true;
     window.gtag = gtag;
     gtag('consent', 'default', {
