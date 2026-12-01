@@ -354,7 +354,7 @@
           for designing my logo!</div>
         <div class="clear"></div>
         <div id="gradient">
-          <div class="Policys">V1.3</div>
+          <div class="Policys">V1.4 · <button type="button" class="cookieLink" id="cookieSettings">Cookie settings</button></div>
           <!-- Desktop Only -->
           <div id="copyright" class="Policys">© 2026 pigsare.pink. All rights reserved.</div>
           <!-- END -->
@@ -367,69 +367,132 @@
     </div>
 
 
-<script src="https://swetrix.org/swetrix.js" defer></script>
+<!-- Cookie consent banner (shown until a choice is made) -->
+<section id="cookieBanner" role="region" aria-labelledby="cookieTitle" aria-describedby="cookieText" hidden>
+  <div class="cookieHead">
+    <img src="https://minio-s3.bigfluffy.monster/pigsare-pink/assets/logo%20%282%29-cropped.svg" alt="" aria-hidden="true">
+    <h2 class="cookieTitle" id="cookieTitle" tabindex="-1">Oink! Cookies?</h2>
+  </div>
+  <p class="cookieText" id="cookieText">
+    With your OK, I'll use Google Analytics cookies to count visits and see which links get clicked.
+    No ads, no selling data &mdash; and nothing is set unless you accept.
+    <a href="https://asamasterson.com/privacy/#pigsare-pink" target="_blank" rel="noopener">Privacy policy</a>
+  </p>
+  <div class="cookieActions">
+    <button type="button" class="cookieBtn cookieReject" data-consent="denied">Reject</button>
+    <button type="button" class="cookieBtn cookieAccept" data-consent="granted">Accept</button>
+  </div>
+  <p class="cookieNote" id="cookieNote">Change your mind any time via &ldquo;Cookie settings&rdquo; at the bottom.</p>
+</section>
+
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (!window.swetrix || typeof window.swetrix.init !== 'function') {
-      return
+(function () {
+  // ── Config ───────────────────────────────────────────────
+  var GA_ID = 'G-XXXXXXXXXX'; // TODO: pigsare.pink GA4 measurement ID
+  var KEY = 'pp_cookie_consent';
+  var VERSION = 1;
+  var MAX_AGE = 365 * 24 * 60 * 60 * 1000; // ask again after 12 months
+
+  var gaLoaded = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+
+  function readConsent() {
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!c || c.v !== VERSION || Date.now() - c.ts > MAX_AGE) return null;
+      return c.state === 'granted' || c.state === 'denied' ? c.state : null;
+    } catch (_) { return null; }
+  }
+
+  function loadGa() {
+    if (gaLoaded || !/^G-[A-Z0-9]+$/.test(GA_ID) || GA_ID === 'G-XXXXXXXXXX') return;
+    gaLoaded = true;
+    window.gtag = gtag;
+    gtag('consent', 'default', {
+      analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied',
+      ad_personalization: 'denied', functionality_storage: 'denied', personalization_storage: 'denied'
+    });
+    gtag('js', new Date());
+    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(s);
+  }
+
+  function deleteGaCookies() {
+    var host = location.hostname, parts = host.split('.'), domains = ['', host, '.' + host];
+    for (var i = 0; i < parts.length - 1; i++) domains.push('.' + parts.slice(i).join('.'));
+    document.cookie.split(';').forEach(function (c) {
+      var name = c.split('=')[0].trim();
+      if (name === '_ga' || name.indexOf('_ga_') === 0 || name === '_gid') {
+        domains.forEach(function (d) {
+          document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
+        });
+      }
+    });
+  }
+
+  function apply(state) {
+    window['ga-disable-' + GA_ID] = state !== 'granted';
+    if (state === 'granted') {
+      if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'granted' });
+      else loadGa();
+    } else {
+      if (gaLoaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+      deleteGaCookies();
     }
+  }
 
-    swetrix.init('Fkpk4pDclkll', {
-      apiURL: 'https://swetrix.bigfluffy.monster/backend/v1/log',
-    })
-    swetrix.trackViews()
+  function track(name, params) {
+    if (gaLoaded && readConsent() === 'granted') gtag('event', name, params || {});
+  }
 
-    document.addEventListener('click', function(event) {
-      const link = event.target.closest('a[data-event]')
-      if (!link || typeof swetrix.track !== 'function') {
-        return
-      }
+  // ── Banner ───────────────────────────────────────────────
+  var banner = document.getElementById('cookieBanner');
+  var note = document.getElementById('cookieNote');
+  var defaultNote = note.innerHTML;
 
-      const ev = link.getAttribute('data-event')
-      const location = link.getAttribute('data-location')
+  function showBanner(focus) {
+    var cur = readConsent();
+    note.innerHTML = cur ? 'Currently: ' + (cur === 'granted' ? 'accepted' : 'rejected') + ' &middot; change any time' : defaultNote;
+    banner.hidden = false;
+    if (focus) document.getElementById('cookieTitle').focus();
+  }
 
-      try {
-        swetrix.track({
-          ev,
-          meta: {
-            location,
-          },
-        })
-      } catch (_) {}
-    })
+  banner.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-consent]');
+    if (!btn) return;
+    var state = btn.getAttribute('data-consent');
+    try { localStorage.setItem(KEY, JSON.stringify({ v: VERSION, state: state, ts: Date.now() })); } catch (_) {}
+    apply(state);
+    banner.hidden = true;
+  });
+  document.getElementById('cookieSettings').addEventListener('click', function () { showBanner(true); });
 
-    let hasTrackedFunnelBottom = false
+  var existing = readConsent();
+  if (existing) apply(existing); else showBanner(false);
 
-    function trackFunnelBottom() {
-      if (hasTrackedFunnelBottom) {
-        return
-      }
+  // ── Events (same names as the old Swetrix setup) ─────────
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('a[data-event]');
+    if (!link) return;
+    track(link.getAttribute('data-event'), { location: link.getAttribute('data-location') });
+  });
 
-      const scrolledToBottom = window.innerHeight + window.scrollY >= document.body.offsetHeight - 2
-      if (!scrolledToBottom) {
-        return
-      }
-
-      hasTrackedFunnelBottom = true
-      if (typeof swetrix.track === 'function') {
-        swetrix.track({
-          ev: 'home_funnel_bottom',
-        })
-      }
-      window.removeEventListener('scroll', trackFunnelBottom)
+  var trackedBottom = false;
+  function trackFunnelBottom() {
+    if (trackedBottom) return;
+    var top = window.scrollY || document.documentElement.scrollTop;
+    if (top + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+      trackedBottom = true;
+      track('home_funnel_bottom');
+      window.removeEventListener('scroll', trackFunnelBottom);
     }
-
-    window.addEventListener('scroll', trackFunnelBottom, { passive: true })
-    trackFunnelBottom()
-  })
+  }
+  window.addEventListener('scroll', trackFunnelBottom, { passive: true });
+})();
 </script>
-
-<noscript>
-  <img
-    src="https://swetrix.bigfluffy.monster/backend/log/noscript?pid=Fkpk4pDclkll"
-    alt=""
-    referrerpolicy="no-referrer-when-downgrade"
-  />
-</noscript>
 </body>
 </html>

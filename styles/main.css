@@ -447,3 +447,88 @@ caption {
         width: 15vw;
     }
 }
+/* ── Cookie consent banner ───────────────────────────────────
+   Nothing from Google loads until "Accept" is clicked.
+   Both buttons are the same size & weight (ICO / EDPB: no nudging). */
+#cookieBanner {
+    position: fixed;
+    z-index: 50;
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    max-width: 440px;
+    background: #FFFFFF;
+    border: 3px solid #000000;
+    border-radius: 25px;
+    box-shadow: 6px 6px 0 #000000;
+    padding: 18px 20px 16px;
+    box-sizing: border-box;
+    font-family: 'Rubik Bubbles', sans-serif;
+    animation: cookieBounce 0.45s cubic-bezier(.2,1.4,.4,1) both;
+}
+#cookieBanner[hidden] { display: none; }
+@media (min-width: 640px) { #cookieBanner { left: 25px; bottom: 25px; right: auto; } }
+@media (prefers-reduced-motion: reduce) { #cookieBanner { animation: none; } }
+@keyframes cookieBounce { from { opacity: 0; transform: translateY(30px) scale(.96); } to { opacity: 1; transform: none; } }
+
+#cookieBanner .cookieHead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 8px;
+}
+#cookieBanner .cookieHead img { width: 40px; height: 40px; flex-shrink: 0; }
+#cookieBanner .cookieTitle {
+    font-size: 30px;
+    line-height: 36px;
+    margin: 0;
+    font-weight: 400;
+    color: #FFBDFB;
+    -webkit-text-stroke: 1.5px #000000;
+}
+#cookieBanner .cookieText {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 22px;
+    color: #000000;
+    margin: 0 0 14px;
+}
+#cookieBanner .cookieText a { color: #ff54ff; font-weight: 600; }
+#cookieBanner .cookieActions { display: flex; gap: 10px; }
+#cookieBanner .cookieBtn {
+    flex: 1 1 0;
+    font-family: 'Rubik Bubbles', sans-serif;
+    font-size: 20px;
+    line-height: 24px;
+    padding: 10px 8px;
+    border: 3px solid #000000;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 #000000;
+    transition: transform .1s, box-shadow .1s;
+}
+#cookieBanner .cookieBtn:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #000000; }
+#cookieBanner .cookieBtn:active { transform: translate(3px,3px); box-shadow: 0 0 0 #000000; }
+#cookieBanner .cookieBtn:focus-visible { outline: 3px solid #ff54ff; outline-offset: 3px; }
+#cookieBanner .cookieReject { background: #000000; color: #FFFFFF; }
+#cookieBanner .cookieAccept { background: #FFBDFB; color: #000000; }
+#cookieBanner .cookieNote {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 12px;
+    color: #555555;
+    text-align: center;
+    margin: 10px 0 0;
+}
+
+.cookieLink {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: #000000;
+    text-decoration: underline;
+    text-decoration-color: #ff54ff;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+.cookieLink:hover { color: #ff54ff; }
