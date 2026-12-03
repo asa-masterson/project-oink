@@ -23,4 +23,5 @@
 ## Optional
 
 - [Privacy policy](https://asamasterson.com/privacy/#pigsare-pink): How analytics and cookies are used on this site
+- [Status page](https://status.pigsare.pink/): Live uptime of the site
 - [Sitemap](https://pigsare.pink/sitemap.xml)
