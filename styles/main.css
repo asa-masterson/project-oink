@@ -240,7 +240,7 @@ caption {
 .Socials {
     float: left;
     text-align: center;
-    width: 33.3%;
+    width: 25%;
     height: 60px;
     box-sizing: border-box;
     border: #000000 solid;
@@ -261,7 +261,13 @@ caption {
 
 #github {
     border-right: 0!important;
-    width: 33.4%!important;
+    width: 25%!important;
+}
+
+.SocialsPortfolio {
+    background-color: #ff54ff;
+    color: #FFFFFF;
+    font-weight: 700;
 }
 
 .clear {
@@ -532,3 +538,134 @@ caption {
     cursor: pointer;
 }
 .cookieLink:hover { color: #ff54ff; }
+
+/* ── Portfolio pill (top bar) ────────────────────────────────── */
+.portfolioPill {
+    float: right;
+    margin: 12px 14px 0 10px;
+    padding: 0 16px;
+    height: 36px;
+    line-height: 32px;
+    box-sizing: border-box;
+    border: 3px solid #000000;
+    border-radius: 999px;
+    background: #ff54ff;
+    color: #FFFFFF;
+    font-size: 18px;
+    text-decoration: none;
+    -webkit-text-stroke: 1px #000000;
+    box-shadow: 3px 3px 0 #000000;
+    transition: transform 0.12s, box-shadow 0.12s;
+    white-space: nowrap;
+}
+.portfolioPill:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #000000; }
+.portfolioPill:active { transform: translate(3px,3px); box-shadow: 0 0 0 #000000; }
+.portfolioPill:focus-visible { outline: 3px solid #000000; outline-offset: 3px; }
+
+/* ── Portal section (links to asamasterson.com) ──────────────── */
+#Portal {
+    max-width: 1000px;
+    margin: 10px auto 40px;
+    padding: 0 25px;
+    box-sizing: border-box;
+}
+.portalCard {
+    position: relative;
+    background: #FFFFFF;
+    border: 3px solid #000000;
+    border-radius: 25px;
+    box-shadow: 6px 6px 0 #000000;
+    padding: 34px 28px 30px;
+    text-align: center;
+}
+.portalPig {
+    position: absolute;
+    top: -34px;
+    left: 50%;
+    width: 64px;
+    height: 64px;
+    margin-left: -32px;
+    transform: rotate(-8deg);
+}
+.portalTitle {
+    margin: 6px 0 10px;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: #FFBDFB;
+    -webkit-text-stroke: 2px #000000;
+}
+.portalText {
+    margin: 0 auto 22px;
+    max-width: 560px;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #000000;
+}
+.portalBtn {
+    display: inline-block;
+    padding: 12px 26px;
+    border: 3px solid #000000;
+    border-radius: 14px;
+    background: #ff54ff;
+    color: #FFFFFF;
+    font-size: 24px;
+    text-decoration: none;
+    -webkit-text-stroke: 1px #000000;
+    box-shadow: 4px 4px 0 #000000;
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+.portalBtn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #000000; }
+.portalBtn:active { transform: translate(4px,4px); box-shadow: 0 0 0 #000000; }
+.portalBtn:focus-visible, .portalTile:focus-visible { outline: 3px solid #000000; outline-offset: 4px; }
+
+.portalTiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 22px;
+}
+.portalTile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 18px 12px;
+    background: #FFFFFF;
+    border: 3px solid #000000;
+    border-radius: 20px;
+    box-shadow: 4px 4px 0 #000000;
+    color: #000000;
+    text-decoration: none;
+    transition: transform 0.12s, box-shadow 0.12s, background-color 0.12s;
+}
+.portalTile:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #000000; background-color: #fff0fe; }
+.portalEmoji { font-size: 34px; line-height: 1.2; }
+.portalTileTitle {
+    font-size: 22px;
+    color: #FFBDFB;
+    -webkit-text-stroke: 1px #000000;
+}
+.portalTileSub {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 0.85rem;
+    color: #333333;
+}
+@media (prefers-reduced-motion: reduce) {
+    .portfolioPill, .portalBtn, .portalTile { transition: none; }
+}
+@media (max-width: 650px) {
+    .portfolioPill { margin: 14px 10px 0 6px; height: 30px; line-height: 26px; padding: 0 12px; font-size: 15px; }
+    #Portal { padding: 0 15px; margin-top: 30px; }
+    .portalCard { padding: 30px 18px 24px; }
+    .portalTitle { font-size: 30px; }
+    .portalBtn { font-size: 19px; padding: 11px 18px; }
+    .portalTiles { grid-template-columns: 1fr; gap: 12px; }
+    .portalTile { flex-direction: row; justify-content: flex-start; gap: 12px; text-align: left; padding: 14px 16px; }
+    .portalTile .portalTileSub { margin-left: auto; text-align: right; }
+    .Socials { font-size: 0.8rem; }
+}
+@media (max-width: 380px) {
+    .portfolioPill { display: none; }
+}
