@@ -51,6 +51,7 @@ body::-webkit-scrollbar-thumb {
     position: sticky;
     top: 0;
     z-index: 1;
+    overflow: hidden;
 }
 
 #Oink {
@@ -401,7 +402,7 @@ caption {
 
 /* Me trying my hardest to make it dynamic */
 
-@media (max-width: 850px) {
+@media (max-width: 1100px) {
     #Follow {
         display: none;
     }
