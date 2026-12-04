@@ -1,13 +1,13 @@
 # PigsAre.Pink
 
-> PigsAre.Pink ("Project Oink") is a playful one-page snapshot of Asa Masterson - his studies, self-hosted tech experiments, and life as a junior software developer and part-time cinema worker in the UK. His main portfolio is asamasterson.com.
+> PigsAre.Pink ("Project Oink") is a playful one-page snapshot of Asa Masterson - a recent computing graduate, his self-hosted tech experiments, and life as a junior software developer and part-time cinema worker in the UK. His main portfolio is asamasterson.com.
 
 ## About Asa
 
 - Name: Asa Joshie Masterson
-- Occupation: student; goal is to become a professional software developer
+- Occupation: graduate (BSc Business Computing, First Class, 2026); goal is to become a professional software developer
 - Skills: proficient in Python, HTML, CSS and JavaScript
-- Education: BSc Business Computing, University of Northampton; T-Level in Digital Production, Design and Development (Merit); GCSE Computer Science (8) and Mathematics (6)
+- Education: BSc (Hons) Business Computing, University of Northampton (First Class, 2026); T-Level in Digital Production, Design and Development (Merit); GCSE Computer Science (8) and Mathematics (6)
 - Experience: Customer Support Engineer, Oxfordshire County Council (Apr 2022 - Jun 2023); Customer Assistant, Vue Cinemas Oxford & Northampton (Oct 2021 - present)
 
 ## Pages
