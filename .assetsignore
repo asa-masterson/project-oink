@@ -1,0 +1,7 @@
+.git
+.git/*
+.idea
+.idea/*
+wrangler.jsonc
+.assetsignore
+node_modules
